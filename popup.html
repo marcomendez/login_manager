@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Providence Impersonation</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Providence Impersonation</h1>
+      <div id="active-user" class="active-user hidden">
+        <span class="active-dot"></span>
+        <span id="active-user-name"></span>
+      </div>
+    </header>
+
+    <div id="view-list" class="view">
+      <div class="toolbar">
+        <button id="btn-add" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Add User
+        </button>
+      </div>
+
+      <div id="user-list" class="user-list"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="18" r="8" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+         <p>No users configured</p>
+         <span>Add a user to get started</span>
+      </div>
+    </div>
+
+    <div id="view-form" class="view hidden">
+      <div class="form-header">
+        <button id="btn-back" class="btn btn-text">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+           Back
+        </button>
+         <h2 id="form-title">Add User</h2>
+      </div>
+
+      <form id="user-form" class="form">
+        <div class="form-group">
+          <label for="form-name">Nombre</label>
+           <input type="text" id="form-name" placeholder="e.g. John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="form-username">Username / Email</label>
+          <input type="text" id="form-username" placeholder="usuario@providencesolutions.io" required>
+        </div>
+
+        <div class="form-group">
+          <label for="form-password">Password</label>
+           <input type="password" id="form-password" placeholder="Password or GUID" required>
+        </div>
+
+        <div class="form-group">
+          <label for="form-portal">Portal URL</label>
+          <input type="url" id="form-portal" placeholder="https://staging.providencesolutions.io" value="https://staging.providencesolutions.io">
+        </div>
+
+        <input type="hidden" id="form-id">
+
+         <button type="submit" class="btn btn-primary btn-block" id="btn-save">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+     <span id="loading-text">Logging in...</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

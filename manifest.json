@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Providence Impersonation",
+  "version": "1.0.0",
+  "description": "Sistema de impersonation para Providence Solutions - cambio rapido de usuarios",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://staging.providencesolutions.io/*",
+    "https://providence-tenant-spons-staging-esgccthg3d7fgdw.centralus-01.azurewebsites.net/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://staging.providencesolutions.io/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
